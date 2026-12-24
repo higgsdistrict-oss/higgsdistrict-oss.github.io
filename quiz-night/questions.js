@@ -308,7 +308,7 @@ const GAMES = {
       ["Carrots can be purple.", "True"]
     ]},
   closest: { name: "Closest Wins", icon: "🎯", blurb: "Guess the number. Nearest gets the point",
-    how: ["Read the question out loud.", "Everyone writes down one number.", "Tap Show answer.", "The closest guess gets 1 point. An exact guess gets 3."],
+    how: ["Read the question out loud.", "Each team says one number.", "Tap Show answer.", "Tap the team that was closest."],
     items: [
       ["How many gifts are given in total in The Twelve Days of Christmas?", "364"],
       ["How tall is the Eiffel Tower, in metres?", "330"],
@@ -322,7 +322,7 @@ const GAMES = {
       ["What is the total age of everyone in this room?", "Add it up together!", "Go round the room and each say your age."]
     ]},
   clues: { name: "Mystery Clues", icon: "🕵️", blurb: "Who or what am I? Guess early for more points",
-    how: ["Read out the first clue.", "Each team can make one guess.", "If nobody gets it, tap Next clue.", "Clue 1 is worth 4 points. The last clue is worth 1."],
+    how: ["Read out the first clue.", "The first to ring their bell can guess.", "If nobody gets it, tap Next clue.", "Right on clue 1 gets 4 points. On the last clue, 1 point."],
     items: [
       [["I am very old and I travel a lot.", "I only work one night a year.", "I like mince pies.", "I say ho ho ho."], "Father Christmas"],
       [["I came to London from another country.", "I wear a hat and a blue coat.", "I love marmalade.", "I am a bear from Peru."], "Paddington"],
