@@ -62,10 +62,12 @@ h1{font-size:40px}h2{font-size:26px}
 .no{font:600 19px var(--sans);color:var(--berry);margin-bottom:12px}
 .q{letter-spacing:-.015em;font:700 clamp(28px,7.8vw,38px)/1.2 var(--sans);text-wrap:balance}
 .q.small{font-size:22px;color:var(--soft)}
-.opts{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px}
-.opts li{display:flex;gap:14px;align-items:center;font-size:21px;line-height:1.25;border:2px solid #e2d8c2;border-radius:14px;padding:11px 14px}
-.opts b{color:var(--berry);width:20px;flex:none}
-.opts li.right{background:#1f3a66;border-color:#1f3a66;color:#fff;font-weight:700}.opts li.right b{color:#fff}
+.opts{margin-top:22px;display:grid;gap:10px}
+.opts button{display:flex;gap:14px;align-items:center;width:100%;min-height:60px;text-align:left;font-size:21px;font-weight:600;line-height:1.25;border:2px solid var(--page);border-radius:15px;padding:10px 14px;background:#fff;color:var(--ink)}
+.opts b{color:#fff;background:var(--page);border-radius:10px;width:36px;height:36px;line-height:36px;text-align:center;flex:none}.opts span{flex:1;min-width:0}
+.opts em{font-style:normal;font-weight:700;font-size:17px;flex:none}
+.opts .bad{border-color:var(--berry);background:#f8dcd3;color:#8d1f1b}.opts .bad b{background:var(--berry)}.opts .bad span{text-decoration:line-through}
+.tip{margin-top:12px;color:var(--soft);font-weight:600}
 .ans{margin-top:20px;padding-top:18px;border-top:2px dashed #d8ccb2}
 .ans p:first-child{font-weight:600;color:#1f3a66}
 .ans .big{letter-spacing:-.015em;font:800 clamp(29px,8vw,40px)/1.15 var(--sans);color:#1f3a66;text-wrap:balance}
@@ -113,7 +115,9 @@ dialog{border:0;border-radius:24px;padding:24px;max-width:340px;width:calc(100% 
 dialog::backdrop{background:rgba(35,5,12,.75)}
 dialog p{margin:8px 0 20px}dialog .btn{margin-top:10px}dialog .alt{background:#efe5cf;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-@media (max-height:700px){.ans{margin-top:12px;padding-top:12px}.who{margin-top:12px}.who button{min-height:52px}.fact{margin-top:6px;font-size:16px;line-height:1.3}.no{margin-bottom:8px}.card{min-height:300px;padding:18px}.q{font-size:26px}.opts{margin-top:14px;gap:8px}.opts li{padding:8px 12px;font-size:19px}.btn{min-height:56px}.btn.alt{min-height:50px}}
+@media (max-height:700px){.ans{margin-top:12px;padding-top:12px}.who{margin-top:12px}.who button{min-height:52px}.fact{margin-top:6px;font-size:16px;line-height:1.3}.no{margin-bottom:8px}.card{min-height:300px;padding:18px}.q{font-size:26px}.opts{margin-top:14px;gap:8px}.opts button{min-height:52px;padding:6px 10px;font-size:19px}.tip{margin-top:8px;font-size:16px}.btn{min-height:56px}.btn.alt{min-height:50px}}
+.ok{display:block;font-size:26px;font-weight:800;margin-bottom:6px}
+@media (max-height:660px){.card{padding:12px 16px}.q{font-size:24px}.opts{margin-top:10px;gap:6px}.opts button{min-height:48px}.btn.alt{min-height:46px}.ok{font-size:22px;margin-bottom:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}button:active{transform:none}}
 </style>
 </head>
@@ -147,7 +151,9 @@ function options(q){if(!q[2])return null;const a=[q[1],...q[2]];if(a.every(x=>/^
   let h=2166136261;for(const c of q[0])h=Math.imul(h^c.codePointAt(0),16777619);
   const rnd=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return(t^t>>>14)>>>0};
   for(let i=a.length-1;i>0;i--){const j=rnd()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-const optHtml=(q,show)=>{const o=options(q);return o?`<ul class="opts">${o.map((x,i)=>`<li class="${show&&x===q[1]?'right':''}"><b>${'ABC'[i]}</b>${esc(x)}</li>`).join('')}</ul>`:''};
+// Tap the answer a player says. Wrong ones stay marked, so someone else can ring.
+let P={key:'',wrong:[],hit:false};
+const optHtml=(q,key)=>{const o=options(q);if(!o)return'';const w=P.key===key?P.wrong:[];return `<div class="opts">${o.map((x,i)=>`<button class="${w.includes(i)?'bad':''}" ${w.includes(i)?'disabled':''} data-opt="${i}"><b>${'ABC'[i]}</b><span>${esc(x)}</span>${w.includes(i)?'<em>✗ Wrong</em>':''}</button>`).join('')}</div><p class="tip" role="status">${w.length?'Wrong. Someone else can ring their bell.':'Tap the answer they say.'}</p>`};
 
 function home(){const l=S.last,n=l&&ROUNDS[l],st=l&&S.steps[l]||0;
   return `<h1 style="margin-top:10px">Christmas Quiz Night</h1><p class="lead">Read the question out loud. The first to ring their bell answers.</p>
@@ -172,10 +178,10 @@ const board=()=>`<div class="podium">${[...S.teams].sort((a,b)=>b.pts-a.pts).map
 /* A round: start screen, then question and answer in turn, then the scores */
 function round(id){const r=ROUNDS[id],n=r.q.length,[pb,pn]=parent(id);let s=S.steps[id]|0;if(s<0||s>2*n+1)s=S.steps[id]=0;
   const teams=S.teams.length,T=c=>top_(pb,pn,c)+bar(s/(2*n+1)),back='<button class="btn alt" data-step="-1">Back</button>';
-  if(s===0)return `${top_(pb,pn)}<div class="card in">${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>The first to ring their bell answers.</li><li>Wrong answer? Someone else can ring.</li><li>Tap Show answer. Then tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
+  if(s===0)return `${top_(pb,pn)}<div class="card in">${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>The first to ring their bell answers.</li><li>${r.emoji?'Tap Show answer to check it.':'Tap the answer they say. The app tells you if it is right.'}</li><li>Tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
   if(s<=2*n){const i=s-1>>1,q=r.q[i],c=`${i+1} of ${n}`;
-    if(s%2)return `${T(c)}<div class="card in ${r.emoji?'center':''}"><p class="no">Question ${i+1}</p>${r.emoji?`<p class="emo">${q[0]}</p>`:`<p class="q">${esc(q[0])}</p>${optHtml(q)}`}</div><div class="acts"><button class="btn" data-step="1">Show answer</button>${back}</div>`;
-    return `${T(c)}<div class="card in">${r.emoji?`<p class="emo" style="font-size:44px">${q[0]}</p>`:`<p class="q small">${esc(q[0])}</p>`}<div class="ans"><p>The answer is</p><p class="big">${q[2]?`<span class="let">${'ABC'[options(q).indexOf(q[1])]}</span>`:''}${esc(q[1])}</p>${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}</div>${chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${back}${teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`}</div>`}
+    if(s%2)return `${T(c)}<div class="card in ${r.emoji?'center':''}"><p class="no">Question ${i+1}</p>${r.emoji?`<p class="emo">${q[0]}</p>`:`<p class="q">${esc(q[0])}</p>${optHtml(q,id+'|'+i)}`}</div><div class="acts"><button class="btn" data-step="1">Show answer</button>${back}</div>`;
+    return `${T(c)}<div class="card in">${r.emoji?`<p class="emo" style="font-size:44px">${q[0]}</p>`:`<p class="q small">${esc(q[0])}</p>`}<div class="ans"><p>${P.hit&&P.key===id+'|'+i?'<span class="ok">✓ Correct!</span>':'The answer is'}</p><p class="big">${q[2]?`<span class="let">${'ABC'[options(q).indexOf(q[1])]}</span>`:''}${esc(q[1])}</p>${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}</div>${chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${back}${teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`}</div>`}
   const z=Object.values(QUIZZES).find(z=>z.rounds.includes(id)),nx=z&&z.rounds[z.rounds.indexOf(id)+1];
   return `${T('')}<div class="card in center"><h1>Round finished</h1>${teams?board():'<p style="margin-top:14px;font-size:21px">Well done, everyone.</p>'}</div><div class="acts">${nx?`<button class="btn" data-finish="r/${nx}">Next round</button>`:teams?'<button class="btn" data-finish="winner">Show the winner</button>':`<button class="btn" data-finish="${pb}">Choose another</button>`}<div class="pair">${back}${nx||!teams?'<button class="btn alt" data-finish="scores">Scores</button>':`<button class="btn alt" data-finish="${pb}">Choose another</button>`}</div></div>`}
 
@@ -223,7 +229,7 @@ function winner(){const t=[...S.teams].sort((a,b)=>b.pts-a.pts);if(!t.length)ret
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,p=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.7,s:5+Math.random()*7,v:2.5+Math.random()*3.5,a:Math.random()*6,c:['#b92f2a','#f2b84b','#bfdfe4','#1f3a66'][Math.random()*4|0]}));document.body.append(c);const t0=performance.now();
   (function f(t){x.clearRect(0,0,W,H);for(const q of p){q.y+=q.v;q.a+=.08;x.save();x.translate(q.x+Math.sin(q.a)*12,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()}if(t-t0<4500&&c.isConnected)requestAnimationFrame(f);else c.remove()})(t0)}
 const help=()=>`<h1 style="margin-top:10px">Help</h1><p class="lead">You cannot break anything. Your place is saved.</p>
- <div class="card" style="min-height:0;flex:none"><h2>Run a quiz</h2><ol class="how"><li>Give each player or team a bell.</li><li>Tap Scores and add the teams.</li><li>Tap Play and choose a quiz.</li><li>Read the question. The first bell answers.</li><li>Tap Show answer.</li><li>Tap who got it right. The app adds the point and moves on.</li></ol></div>
+ <div class="card" style="min-height:0;flex:none"><h2>Run a quiz</h2><ol class="how"><li>Give each player or team a bell.</li><li>Tap Scores and add the teams.</li><li>Tap Play and choose a quiz.</li><li>Read the question. The first bell answers.</li><li>Tap the answer they say. The app tells you if it is right. If it is wrong, someone else can ring.</li><li>Tap who got it right. The app adds the point and moves on.</li></ol></div>
  <div class="card" style="min-height:0;flex:none;margin-top:12px"><h2>Two hosts</h2><p style="margin-top:10px">One person reads and taps who got it right. The other person listens for the first bell. Use one phone, because the phones do not share scores.</p></div>
  <div class="card" style="min-height:0;flex:none;margin-top:12px"><h2>Put it on your phone</h2><p style="margin-top:10px"><b>iPhone:</b> open in Safari. Tap Share, then Add to Home Screen.</p><p style="margin-top:10px"><b>Android:</b> open in Chrome. Tap the three dots, then Add to Home screen.</p><p style="margin-top:10px">Open it once with internet. After that it works without internet.</p><p id="off" style="margin-top:10px;font-weight:700"></p></div>
  <button class="btn alt" style="margin-top:14px" data-wipe="1">Mark all quizzes as not played</button>`;
@@ -260,8 +266,12 @@ let lastTap=0;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;keepAwake();
   if(!d.pt&&b.closest('#app,nav')){const n=Date.now(),fast=d.g==='got'||d.g==='skip';if(n-lastTap<(fast?200:380))return;lastTap=n} // a double tap never skips a screen
   if(d.go!==undefined)go(d.go);
-  else if(d.step){const id=location.hash.slice(3);S.steps[id]=(S.steps[id]|0)+ +d.step;S.last=id;if(S.next===id)S.next=null;if(S.steps[id]>2*ROUNDS[id].q.length)played(id);save();render()}
+  else if(d.step){const id=location.hash.slice(3);P={key:'',wrong:[],hit:false};S.steps[id]=(S.steps[id]|0)+ +d.step;S.last=id;if(S.next===id)S.next=null;if(S.steps[id]>2*ROUNDS[id].q.length)played(id);save();render()}
   else if(d.again){S.steps[d.again]=0;delete S.aw[d.again];save();go('r/'+d.again)}
+  else if(d.opt){const id=location.hash.slice(3),i=(S.steps[id]|0)-1>>1,q=ROUNDS[id].q[i],key=id+'|'+i;if(P.key!==key)P={key,wrong:[],hit:false};
+    if(options(q)[+d.opt]===q[1]){P.hit=true;S.steps[id]++;S.last=id;if(S.next===id)S.next=null;save();sound(880,.15);setTimeout(()=>sound(1175,.35),130);lastTap=Date.now()+250}
+    else{P.wrong.push(+d.opt);sound(180,.4)}
+    render()}
   else if(d.setup){S.next=d.setup;save();go('scores')}
   else if(d.aw){const[key,i,pts,tid]=d.aw.split('|'),old=award(key,i,+tid,+pts),t=S.teams.find(t=>t.id===+tid),inGame=key[0]==='@',step=S.steps[key],g0=G&&{...G};
     if(!inGame){S.steps[key]=(S.steps[key]|0)+1;S.last=key;if(S.steps[key]>2*ROUNDS[key].q.length)played(key);save();render()}
