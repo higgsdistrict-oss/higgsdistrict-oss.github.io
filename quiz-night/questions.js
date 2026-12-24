@@ -288,7 +288,7 @@ const TOPICS = ["friends", "got", "tvd", "bluey", "football", "kpop", "anime", "
 const GAMES = {
   emoji:  { name: "Emoji Guess", icon: "🎬", blurb: "Guess it from the little pictures" },
   stand:  { name: "Stand or Sit", icon: "🧍", blurb: "True or false. Last one in wins",
-    how: ["Everyone stands up.", "Read the sentence out loud.", "Players stay standing for TRUE, or sit down for FALSE.", "Tap Show answer. Anyone wrong is out."],
+    how: ["Everyone stands up.", "Read the sentence out loud.", "Players stay standing for TRUE, or sit down for FALSE.", "The answer is on your screen. Anyone wrong is out."],
     items: [
       ["Penguins live at the North Pole.", "False", "Almost all wild penguins live in the southern half of the world."],
       ["The unicorn is the national animal of Scotland.", "True"],
@@ -308,7 +308,7 @@ const GAMES = {
       ["Carrots can be purple.", "True"]
     ]},
   closest: { name: "Closest Wins", icon: "🎯", blurb: "Guess the number. Nearest gets the point",
-    how: ["Read the question out loud.", "Each team says one number.", "Tap Show answer.", "Tap the team that was closest."],
+    how: ["Read the question out loud.", "Each team says one number.", "The answer is on your screen.", "Tap the team that was closest."],
     items: [
       ["How many gifts are given in total in The Twelve Days of Christmas?", "364"],
       ["How tall is the Eiffel Tower, in metres?", "330"],

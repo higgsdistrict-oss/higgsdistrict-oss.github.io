@@ -62,12 +62,11 @@ h1{font-size:40px}h2{font-size:26px}
 .no{font:600 19px var(--sans);color:var(--berry);margin-bottom:12px}
 .q{letter-spacing:-.015em;font:700 clamp(28px,7.8vw,38px)/1.2 var(--sans);text-wrap:balance}
 .q.small{font-size:22px;color:var(--soft)}
-.opts{margin-top:22px;display:grid;gap:10px}
-.opts button{display:flex;gap:14px;align-items:center;width:100%;min-height:60px;text-align:left;font-size:21px;font-weight:600;line-height:1.25;border:2px solid var(--page);border-radius:15px;padding:10px 14px;background:#fff;color:var(--ink)}
-.opts b{color:#fff;background:var(--page);border-radius:10px;width:36px;height:36px;line-height:36px;text-align:center;flex:none}.opts span{flex:1;min-width:0}
-.opts em{font-style:normal;font-weight:700;font-size:17px;flex:none}
-.opts .bad{border-color:var(--berry);background:#f8dcd3;color:#8d1f1b}.opts .bad b{background:var(--berry)}.opts .bad span{text-decoration:line-through}
-.tip{margin-top:12px;color:var(--soft);font-weight:600}
+.opts{list-style:none;padding:0;margin-top:18px;display:grid;gap:8px}
+.opts li{display:flex;gap:12px;align-items:center;min-height:52px;font-size:20px;line-height:1.2;border:2px solid #e2d8c2;border-radius:14px;padding:7px 12px}
+.opts b{color:var(--berry);width:22px;text-align:center;flex:none}.opts span{flex:1;min-width:0}
+.opts .right{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}.opts .right b{color:#fff}
+.opts em{font-style:normal;font-size:16px;font-weight:700;flex:none}
 .ans{margin-top:20px;padding-top:18px;border-top:2px dashed #d8ccb2}
 .ans p:first-child{font-weight:600;color:#1f3a66}
 .ans .big{letter-spacing:-.015em;font:800 clamp(29px,8vw,40px)/1.15 var(--sans);color:#1f3a66;text-wrap:balance}
@@ -115,10 +114,12 @@ dialog{border:0;border-radius:24px;padding:24px;max-width:340px;width:calc(100% 
 dialog::backdrop{background:rgba(35,5,12,.75)}
 dialog p{margin:8px 0 20px}dialog .btn{margin-top:10px}dialog .alt{background:#efe5cf;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-@media (max-height:700px){.ans{margin-top:12px;padding-top:12px}.who{margin-top:12px}.who button{min-height:52px}.fact{margin-top:6px;font-size:16px;line-height:1.3}.no{margin-bottom:8px}.card{min-height:300px;padding:18px}.q{font-size:26px}.opts{margin-top:14px;gap:8px}.opts button{min-height:52px;padding:6px 10px;font-size:19px}.tip{margin-top:8px;font-size:16px}.btn{min-height:56px}.btn.alt{min-height:50px}}
+@media (max-height:700px){.ans{margin-top:12px;padding-top:12px}.who{margin-top:12px}.who button{min-height:52px}.fact{margin-top:6px;font-size:16px;line-height:1.3}.no{margin-bottom:8px}.card{min-height:300px;padding:18px}.q{font-size:26px}.opts{margin-top:14px;gap:8px}.opts{margin-top:10px;gap:6px}.opts li{min-height:42px;padding:4px 10px;font-size:18px}.play .q{font-size:24px}.who button{min-height:48px}.who p{margin-bottom:6px}.btn{min-height:56px}.btn.alt{min-height:50px}}
 .ok{display:block;font-size:26px;font-weight:800;margin-bottom:6px}
-@media (max-height:660px){.card{padding:12px 16px}.q{font-size:24px}.opts{margin-top:10px;gap:6px}.opts button{min-height:48px}.btn.alt{min-height:46px}.ok{font-size:22px;margin-bottom:2px}}
+@media (max-height:660px){.card{padding:12px 16px}.q{font-size:24px}.play .q{font-size:22px}.opts li{min-height:38px}.btn.alt{min-height:46px}.ok{font-size:22px;margin-bottom:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}button:active{transform:none}}
+@media (max-height:880px){.play{padding:14px 18px}.play .no{margin-bottom:6px}.play .q{font-size:26px}.play .opts{margin-top:12px;gap:6px}.play .opts li{min-height:46px}.play .fact{margin-top:8px;font-size:16px;line-height:1.3}.play .who{margin-top:14px}.play .who button{min-height:52px}}
+@media (max-height:700px){.play{padding:10px 16px}.play .q{font-size:23px}.play .opts li{min-height:40px}.play .who{margin-top:10px}.play .who button{min-height:48px}.play .opts~.fact{display:none}}
 </style>
 </head>
 <body>
@@ -130,12 +131,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),KEY='xmasquiz1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={steps:{},done:{},teams:[],last:null,nid:1,next:null,games:{},aw:{},v:2};
+let S={steps:{},done:{},teams:[],last:null,nid:1,next:null,games:{},aw:{},v:3};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object'){
   S.steps=o.steps&&typeof o.steps==='object'?o.steps:{};S.done=o.done&&typeof o.done==='object'?o.done:{};
   S.teams=Array.isArray(o.teams)?o.teams.filter(t=>t&&typeof t.name==='string').map((t,i)=>({id:Number(t.id)||1000+i,name:t.name,pts:Number(t.pts)||0})):[];
   S.nid=Math.max(0,...S.teams.map(t=>t.id))+1;S.last=ROUNDS[o.last]?o.last:null;S.next=ROUNDS[o.next]?o.next:null;S.games=o.games&&typeof o.games==='object'?o.games:{};S.aw=o.aw&&typeof o.aw==='object'?o.aw:{};
-  if(o.v!==2){S.steps={};S.last=null;S.aw={}}}}catch(e){}
+  if(o.v!==3){S.steps={};S.last=null;S.aw={}}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const go=h=>{const n='#'+h;if((location.hash||'#')===n)render();else location.hash=h};
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -151,9 +152,10 @@ function options(q){if(!q[2])return null;const a=[q[1],...q[2]];if(a.every(x=>/^
   let h=2166136261;for(const c of q[0])h=Math.imul(h^c.codePointAt(0),16777619);
   const rnd=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return(t^t>>>14)>>>0};
   for(let i=a.length-1;i>0;i--){const j=rnd()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-// Tap the answer a player says. Wrong ones stay marked, so someone else can ring.
-let P={key:'',wrong:[],hit:false};
-const optHtml=(q,key)=>{const o=options(q);if(!o)return'';const w=P.key===key?P.wrong:[];return `<div class="opts">${o.map((x,i)=>`<button class="${w.includes(i)?'bad':''}" ${w.includes(i)?'disabled':''} data-opt="${i}"><b>${'ABC'[i]}</b><span>${esc(x)}</span>${w.includes(i)?'<em>✗ Wrong</em>':''}</button>`).join('')}</div><p class="tip" role="status">${w.length?'Wrong. Someone else can ring their bell.':'Tap the answer they say.'}</p>`};
+// The quiz master sees the right answer straight away. Players must not see this screen.
+const optHtml=q=>`<ul class="opts">${options(q).map((x,i)=>`<li class="${x===q[1]?'right':''}"><b>${'ABC'[i]}</b><span>${esc(x)}</span>${x===q[1]?'<em>✓ Answer</em>':''}</li>`).join('')}</ul>`;
+// Emoji rounds have two screens per question, because the players look at the phone.
+const last=id=>(ROUNDS[id].emoji?2:1)*ROUNDS[id].q.length;
 
 function home(){const l=S.last,n=l&&ROUNDS[l],st=l&&S.steps[l]||0;
   return `<h1 style="margin-top:10px">Christmas Quiz Night</h1><p class="lead">Read the question out loud. The first to ring their bell answers.</p>
@@ -161,13 +163,13 @@ function home(){const l=S.last,n=l&&ROUNDS[l],st=l&&S.steps[l]||0;
   ${Object.entries(QUIZZES).map(([k,z])=>`<button class="quiz ${z.color}" data-go="quiz/${k}"><div><h2>${z.name}</h2><span>${z.blurb}</span></div>${ART[k]}</button>`).join('')}
   <div class="two"><button class="half" data-go="topics"><h2>Pick a topic</h2><span>Friends, Bluey, football and more</span></button>
   <button class="half" data-go="games"><h2>Party games</h2><span>Charades, humming and more</span></button></div>`}
-const roundRow=(id,i)=>{const r=ROUNDS[id],s0=S.steps[id]||0,st=s0>2*r.q.length?0:s0;return `<button class="row" data-go="${st>0?'resume':'r'}/${id}">${r.icon?`<span class="ic">${r.icon}</span>`:`<span class="num">${i+1}</span>`}<span class="t"><strong>${esc(r.name)}</strong><small>${st>0?'Started. Tap to carry on':r.q.length+' questions'}</small></span>${S.done[id]&&!st?'<span class="done">Played</span>':''}</button>`};
+const roundRow=(id,i)=>{const r=ROUNDS[id],s0=S.steps[id]||0,st=s0>last(id)?0:s0;return `<button class="row" data-go="${st>0?'resume':'r'}/${id}">${r.icon?`<span class="ic">${r.icon}</span>`:`<span class="num">${i+1}</span>`}<span class="t"><strong>${esc(r.name)}</strong><small>${st>0?'Started. Tap to carry on':r.q.length+' questions'}</small></span>${S.done[id]&&!st?'<span class="done">Played</span>':''}</button>`};
 const quiz=k=>`${top_('','Home')}<h1>${QUIZZES[k].name}</h1><p class="lead">Three rounds. Start with round 1.</p><div class="list">${QUIZZES[k].rounds.map(roundRow).join('')}</div>`;
 const topics=()=>`${top_('','Home')}<h1>Pick a topic</h1><p class="lead">Each one is 10 questions.</p><div class="list">${TOPICS.map(roundRow).join('')}</div>`;
 const games=()=>`${top_('','Home')}<h1>Party games</h1><p class="lead">Tap a game to see how to play.</p><div class="list">${Object.entries(GAMES).map(([k,g])=>`<button class="row" data-go="${k==='emoji'?'emoji':'g/'+k}"><span class="ic">${g.icon}</span><span class="t"><strong>${g.name}</strong><small>${g.blurb}</small></span></button>`).join('')}</div>`;
 const emoji=()=>`${top_('games','Games')}<h1>Emoji Guess</h1><p class="lead">Turn your phone round so everyone can see. The first bell answers.</p><div class="list">${['emoji1','emoji2'].map(roundRow).join('')}</div>`;
 
-const where=id=>{const s=S.steps[id]|0;return s>2*ROUNDS[id].q.length?'the end':'question '+(s+1>>1)};
+const where=id=>{const s=S.steps[id]|0;return s>last(id)?'the end':'question '+(ROUNDS[id].emoji?s+1>>1:s)};
 const resume=id=>{const[pb,pn]=parent(id);return `${top_(pb,pn)}<div class="card in center"><h1>${esc(ROUNDS[id].name)}</h1><p style="margin-top:14px;font-size:21px">You stopped at ${where(id)}.</p></div><div class="acts"><button class="btn" data-go="r/${id}">Carry on</button><button class="btn alt" data-again="${id}">Start from question 1</button></div>`};
 /* Points: one tap gives the point. Tapping another team moves it, so nobody gets it twice. */
 const award=(key,i,tid,pts)=>{const a=S.aw[key]=S.aw[key]||{},old=a[i]||null,put=(v,sign)=>{const t=v&&S.teams.find(t=>t.id===v[0]);if(t)t.pts=Math.max(0,t.pts+sign*v[1])};
@@ -176,12 +178,12 @@ const chips=(key,i,pts,title)=>{if(!S.teams.length)return'';const got=(S.aw[key]
 const board=()=>`<div class="podium">${[...S.teams].sort((a,b)=>b.pts-a.pts).map(x=>`<div><span>${esc(x.name)}</span><b>${x.pts}</b></div>`).join('')}</div>`;
 
 /* A round: start screen, then question and answer in turn, then the scores */
-function round(id){const r=ROUNDS[id],n=r.q.length,[pb,pn]=parent(id);let s=S.steps[id]|0;if(s<0||s>2*n+1)s=S.steps[id]=0;
-  const teams=S.teams.length,T=c=>top_(pb,pn,c)+bar(s/(2*n+1)),back='<button class="btn alt" data-step="-1">Back</button>';
-  if(s===0)return `${top_(pb,pn)}<div class="card in">${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>The first to ring their bell answers.</li><li>${r.emoji?'Tap Show answer to check it.':'Tap the answer they say. The app tells you if it is right.'}</li><li>Tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
-  if(s<=2*n){const i=s-1>>1,q=r.q[i],c=`${i+1} of ${n}`;
-    if(s%2)return `${T(c)}<div class="card in ${r.emoji?'center':''}"><p class="no">Question ${i+1}</p>${r.emoji?`<p class="emo">${q[0]}</p>`:`<p class="q">${esc(q[0])}</p>${optHtml(q,id+'|'+i)}`}</div><div class="acts"><button class="btn" data-step="1">Show answer</button>${back}</div>`;
-    return `${T(c)}<div class="card in">${r.emoji?`<p class="emo" style="font-size:44px">${q[0]}</p>`:`<p class="q small">${esc(q[0])}</p>`}<div class="ans"><p>${P.hit&&P.key===id+'|'+i?'<span class="ok">✓ Correct!</span>':'The answer is'}</p><p class="big">${q[2]?`<span class="let">${'ABC'[options(q).indexOf(q[1])]}</span>`:''}${esc(q[1])}</p>${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}</div>${chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${back}${teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`}</div>`}
+function round(id){const r=ROUNDS[id],n=r.q.length,[pb,pn]=parent(id);let s=S.steps[id]|0;const end=last(id);if(s<0||s>end+1)s=S.steps[id]=0;
+  const teams=S.teams.length,T=c=>top_(pb,pn,c)+bar(s/(end+1)),back='<button class="btn alt" data-step="-1">Back</button>';
+  if(s===0)return `${top_(pb,pn)}<div class="card in">${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>The first to ring their bell answers.</li><li>${r.emoji?'Tap Show answer to check it.':'The right answer is on your screen. Do not let the players see it.'}</li><li>Tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
+  if(s<=end){const i=r.emoji?s-1>>1:s-1,q=r.q[i],c=`${i+1} of ${n}`;
+    if(r.emoji&&s%2)return `${T(c)}<div class="card in center"><p class="no">Question ${i+1}</p><p class="emo">${q[0]}</p></div><div class="acts"><button class="btn" data-step="1">Show answer</button>${back}</div>`;
+    return `${T(c)}<div class="card in play">${r.emoji?`<p class="emo" style="font-size:44px">${q[0]}</p>`:`<p class="no">Question ${i+1}</p><p class="q">${esc(q[0])}</p>`}${q[2]?optHtml(q):`<div class="ans"><p>The answer is</p><p class="big">${esc(q[1])}</p></div>`}${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}${chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${back}${teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`}</div>`}
   const z=Object.values(QUIZZES).find(z=>z.rounds.includes(id)),nx=z&&z.rounds[z.rounds.indexOf(id)+1];
   return `${T('')}<div class="card in center"><h1>Round finished</h1>${teams?board():'<p style="margin-top:14px;font-size:21px">Well done, everyone.</p>'}</div><div class="acts">${nx?`<button class="btn" data-finish="r/${nx}">Next round</button>`:teams?'<button class="btn" data-finish="winner">Show the winner</button>':`<button class="btn" data-finish="${pb}">Choose another</button>`}<div class="pair">${back}${nx||!teams?'<button class="btn alt" data-finish="scores">Scores</button>':`<button class="btn alt" data-finish="${pb}">Choose another</button>`}</div></div>`}
 
@@ -194,8 +196,8 @@ function game(k){const g=GAMES[k];if(!G||G.k!==k)G={k,m:'intro',i:0,show:false,c
   const T=c=>tick?`<div class="top"><span class="count">${g.name}</span><span class="count">${c||''}</span></div>`:top_('games','Games',c||'');
   if(G.m==='intro')return `${T()}<div class="card in"><h1>${g.name}</h1><ol class="how">${g.how.map(h=>`<li>${h}</li>`).join('')}</ol></div><div class="acts">${S.games[k]>0&&S.games[k]<g.items.length&&!g.secs?`<button class="btn" data-g="carry">Carry on from number ${S.games[k]+1}</button><button class="btn alt" data-g="start">Start from number 1</button>`:'<button class="btn" data-g="start">Start</button>'}</div>`;
   if(G.m==='end')return `${T()}<div class="card in center"><h1>That's all of them!</h1><p style="margin-top:14px;font-size:21px">Add the points, or play again.</p></div><div class="acts"><button class="btn" data-go="scores">Add the scores</button><button class="btn alt" data-g="again">Play again</button></div>`;
-  if(k==='stand'||k==='closest'){const it=g.items[G.i],n=g.items.length;return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card ${G.show?'':'in'}"><p class="no">${k==='stand'?'True or false?':'Each team says a number'}</p><p class="q">${esc(it[0])}</p>${G.show?`<div class="ans"><p>The answer is</p><p class="big">${esc(it[1])}</p>${it[2]?`<p class="fact">${esc(it[2])}</p>`:''}</div>${k==='closest'?chips('@closest',G.i,1,'Who was closest?'):''}`:''}</div><div class="acts">${G.show?(k==='closest'&&S.teams.length?`<button class="btn" data-aw="@closest|${G.i}|1|0">Nobody</button>`:'<button class="btn" data-g="next">Next</button>'):'<button class="btn" data-g="show">Show answer</button>'}${G.show&&k==='closest'?PAIR:'<button class="btn alt" data-g="prev">Back</button>'}</div>`}
-  if(k==='clues'){const it=g.items[G.i],n=g.items.length,p=4-G.clue;return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card"><p class="no">${G.show?'The answer is':`For ${p} point${p>1?'s':''}`}</p>${G.show?`<p class="q" style="color:#1f3a66">${esc(it[1])}</p>${chips('@clues',G.i,p,'Who got it right?')}`:`<ul class="clues">${it[0].slice(0,G.clue+1).map((c,i)=>`<li class="${i<G.clue?'old':''}">${esc(c)}</li>`).join('')}</ul>`}</div><div class="acts">${G.show?(S.teams.length?`<button class="btn" data-aw="@clues|${G.i}|1|0">Nobody got it</button>`:'<button class="btn" data-g="next">Next mystery</button>'):G.clue<3?'<button class="btn" data-g="clue">Next clue</button><button class="btn alt" data-g="show">Show answer</button>':'<button class="btn" data-g="show">Show answer</button>'}${G.show?PAIR:'<button class="btn alt" data-g="prev">Back</button>'}</div>`}
+  if(k==='stand'||k==='closest'){G.show=true;const it=g.items[G.i],n=g.items.length;return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card ${G.show?'':'in'}"><p class="no">${k==='stand'?'True or false?':'Each team says a number'}</p><p class="q">${esc(it[0])}</p>${G.show?`<div class="ans"><p>The answer is</p><p class="big">${esc(it[1])}</p>${it[2]?`<p class="fact">${esc(it[2])}</p>`:''}</div>${k==='closest'?chips('@closest',G.i,1,'Who was closest?'):''}`:''}</div><div class="acts">${G.show?(k==='closest'&&S.teams.length?`<button class="btn" data-aw="@closest|${G.i}|1|0">Nobody</button>`:'<button class="btn" data-g="next">Next</button>'):'<button class="btn" data-g="show">Show answer</button>'}${G.show&&k==='closest'?PAIR:'<button class="btn alt" data-g="prev">Back</button>'}</div>`}
+  if(k==='clues'){const it=g.items[G.i],n=g.items.length,p=4-G.clue,no=S.teams.length?`<button class="btn" data-aw="@clues|${G.i}|1|0">Nobody got it</button>`:'<button class="btn" data-g="next">Next mystery</button>';return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card play"><p class="no">Clue ${G.clue+1}, for ${p} point${p>1?'s':''}</p><ul class="clues">${it[0].slice(0,G.clue+1).map((c,i)=>`<li class="${i<G.clue?'old':''}">${esc(c)}</li>`).join('')}</ul><div class="ans"><p>The answer is</p><p class="big">${esc(it[1])}</p></div>${chips('@clues',G.i,p,'Who got it right?')}</div><div class="acts">${G.clue<3?'<button class="btn" data-g="clue">Next clue</button>':no}${PAIR}</div>`}
   if(k==='name3')return `${T()}<div class="card center in"><p class="no">Name three</p><p class="q">${esc(G.card)}</p><p class="clock" id="clk" style="margin-top:26px${G.m==='over'?';font-size:52px':''}">${G.m==='over'?"Time's up":g.secs}</p></div><div class="acts">${G.m==='ready'?'<button class="btn" data-g="run3">Start 10 seconds</button><button class="btn alt" data-g="new3">Change this one</button>':'<button class="btn" data-g="new3">Next player</button>'}</div>`;
   if(G.m==='run')return `${T(`${G.got} right`)}<div class="card center in"><p class="clock ${G.left<=10?'low':''}" id="clk">${G.left}</p><p class="q" style="margin-top:30px">${esc(G.card)}</p></div><div class="acts pair"><button class="btn alt" style="min-height:64px" data-g="skip">Skip</button><button class="btn" data-g="got">Got it</button></div>`;
   return `${T()}<div class="card in center"><p class="no">Time's up!</p><p class="clock">${G.got}</p><p style="font-size:21px;margin-top:10px">${G.got===1?'point':'points'} for this team</p></div><div class="acts"><button class="btn" data-g="turn">Next team, start</button><button class="btn alt" data-go="scores">Add the scores</button></div>`}
@@ -210,7 +212,7 @@ function act(a){const g=GAMES[G.k],timed=!!g.secs,turn=()=>{G.m='run';G.got=0;G.
   else if(a==='show')G.show=true;
   else if(a==='clue')G.clue++;
   else if(a==='next'){if(G.i>=g.items.length-1)G.m='end';else{G.i++;G.show=false;G.clue=0}}
-  else if(a==='prev'){if(G.show)G.show=false;else if(G.clue)G.clue--;else if(G.i){G.i--;G.show=false;G.clue=0}else G.m='intro'}
+  else if(a==='prev'){if(G.clue)G.clue--;else if(G.i){G.i--;G.show=false;G.clue=0}else G.m='intro'}
   else if(a==='got'){G.got++;G.card=draw(G.k)}
   else if(a==='skip')G.card=draw(G.k);
   else if(a==='turn')turn();
@@ -229,7 +231,7 @@ function winner(){const t=[...S.teams].sort((a,b)=>b.pts-a.pts);if(!t.length)ret
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,p=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.7,s:5+Math.random()*7,v:2.5+Math.random()*3.5,a:Math.random()*6,c:['#b92f2a','#f2b84b','#bfdfe4','#1f3a66'][Math.random()*4|0]}));document.body.append(c);const t0=performance.now();
   (function f(t){x.clearRect(0,0,W,H);for(const q of p){q.y+=q.v;q.a+=.08;x.save();x.translate(q.x+Math.sin(q.a)*12,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()}if(t-t0<4500&&c.isConnected)requestAnimationFrame(f);else c.remove()})(t0)}
 const help=()=>`<h1 style="margin-top:10px">Help</h1><p class="lead">You cannot break anything. Your place is saved.</p>
- <div class="card" style="min-height:0;flex:none"><h2>Run a quiz</h2><ol class="how"><li>Give each player or team a bell.</li><li>Tap Scores and add the teams.</li><li>Tap Play and choose a quiz.</li><li>Read the question. The first bell answers.</li><li>Tap the answer they say. The app tells you if it is right. If it is wrong, someone else can ring.</li><li>Tap who got it right. The app adds the point and moves on.</li></ol></div>
+ <div class="card" style="min-height:0;flex:none"><h2>Run a quiz</h2><ol class="how"><li>Give each player or team a bell.</li><li>Tap Scores and add the teams.</li><li>Tap Play and choose a quiz.</li><li>Read the question. The first bell answers.</li><li>The right answer is on your screen. If they are wrong, someone else can ring.</li><li>Tap who got it right. The app adds the point and moves on.</li></ol></div>
  <div class="card" style="min-height:0;flex:none;margin-top:12px"><h2>Two hosts</h2><p style="margin-top:10px">One person reads and taps who got it right. The other person listens for the first bell. Use one phone, because the phones do not share scores.</p></div>
  <div class="card" style="min-height:0;flex:none;margin-top:12px"><h2>Put it on your phone</h2><p style="margin-top:10px"><b>iPhone:</b> open in Safari. Tap Share, then Add to Home Screen.</p><p style="margin-top:10px"><b>Android:</b> open in Chrome. Tap the three dots, then Add to Home screen.</p><p style="margin-top:10px">Open it once with internet. After that it works without internet.</p><p id="off" style="margin-top:10px;font-weight:700"></p></div>
  <button class="btn alt" style="margin-top:14px" data-wipe="1">Mark all quizzes as not played</button>`;
@@ -238,7 +240,7 @@ let lastHash=null,fromGame=false;
 function render(){const h=location.hash.slice(1),[a,b]=h.split('/');let html,nav=false;
   if(h!==lastHash){const dl=$('#dlg');if(dl.open)dl.close();
     if(a==='g'&&G&&(G.k!==b||(lastHash==='games'&&!tick))){stopTick();G=null}
-    if(a==='r'&&ROUNDS[b]&&lastHash!==null&&(S.steps[b]|0)>2*ROUNDS[b].q.length){S.steps[b]=0;delete S.aw[b]}}
+    if(a==='r'&&ROUNDS[b]&&lastHash!==null&&(S.steps[b]|0)>last(b)){S.steps[b]=0;delete S.aw[b]}}
   if(h!==lastHash){if(a==='scores')fromGame=/^g\//.test(lastHash||'')||(fromGame&&lastHash==='winner');else if(a!=='winner')fromGame=false}
   if(a==='quiz'&&QUIZZES[b]){html=quiz(b);nav=true}
   else if(a==='topics'){html=topics();nav=true}
@@ -266,15 +268,12 @@ let lastTap=0;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;keepAwake();
   if(!d.pt&&b.closest('#app,nav')){const n=Date.now(),fast=d.g==='got'||d.g==='skip';if(n-lastTap<(fast?200:380))return;lastTap=n} // a double tap never skips a screen
   if(d.go!==undefined)go(d.go);
-  else if(d.step){const id=location.hash.slice(3);P={key:'',wrong:[],hit:false};S.steps[id]=(S.steps[id]|0)+ +d.step;S.last=id;if(S.next===id)S.next=null;if(S.steps[id]>2*ROUNDS[id].q.length)played(id);save();render()}
+  else if(d.step){const id=location.hash.slice(3);S.steps[id]=(S.steps[id]|0)+ +d.step;S.last=id;if(S.next===id)S.next=null;if(S.steps[id]>last(id))played(id);save();render()}
   else if(d.again){S.steps[d.again]=0;delete S.aw[d.again];save();go('r/'+d.again)}
-  else if(d.opt){const id=location.hash.slice(3),i=(S.steps[id]|0)-1>>1,q=ROUNDS[id].q[i],key=id+'|'+i;if(P.key!==key)P={key,wrong:[],hit:false};
-    if(options(q)[+d.opt]===q[1]){P.hit=true;S.steps[id]++;S.last=id;if(S.next===id)S.next=null;save();sound(880,.15);setTimeout(()=>sound(1175,.35),130);lastTap=Date.now()+250}
-    else{P.wrong.push(+d.opt);sound(180,.4)}
-    render()}
   else if(d.setup){S.next=d.setup;save();go('scores')}
   else if(d.aw){const[key,i,pts,tid]=d.aw.split('|'),old=award(key,i,+tid,+pts),t=S.teams.find(t=>t.id===+tid),inGame=key[0]==='@',step=S.steps[key],g0=G&&{...G};
-    if(!inGame){S.steps[key]=(S.steps[key]|0)+1;S.last=key;if(S.steps[key]>2*ROUNDS[key].q.length)played(key);save();render()}
+    lastTap=Date.now()+250; // the next screen has team buttons in the same place
+    if(!inGame){S.steps[key]=(S.steps[key]|0)+1;S.last=key;if(S.steps[key]>last(key))played(key);save();render()}
     else if(G.tie&&t){G=null;save();go('winner')}
     else{act('next')}
     if(t&&!(g0&&g0.tie))toast(`${pts} point${pts==='1'?'':'s'} to ${t.name}`,()=>{award(key,i,old&&old[0],old&&old[1]);if(inGame){G=g0;S.games[G.k]=G.i}else{S.steps[key]=step;S.last=key;delete S.done[key]}})}
