@@ -109,7 +109,7 @@ const ROUNDS = {
     ["How many keys does a full-size piano have?", "88", ["66", "100"]]
   ]},
 
-  friends: { name: "Friends", icon: "☕", q: [
+  friends: { name: "Friends", q: [
     ["What is the name of the coffee shop in Friends?", "Central Perk", ["Coffee Central", "The Daily Grind"]],
     ["What does Ross study for his job?", "Dinosaurs", ["Stars", "Insects"], "He is a palaeontologist."],
     ["What is Phoebe's most famous song?", "Smelly Cat", ["Sleepy Dog", "Lazy Cow"]],
@@ -121,7 +121,7 @@ const ROUNDS = {
     ["What does Joey never share?", "Food", ["Clothes", "Secrets"]],
     ["How many times does Ross get divorced in the show?", "3", ["1", "5"]]
   ]},
-  got: { name: "Game of Thrones", icon: "🐉", q: [
+  got: { name: "Game of Thrones", q: [
     ["What is the famous throne made of?", "Swords", ["Gold", "Bones"]],
     ["Which animal is on the Stark family badge?", "A wolf (direwolf)", ["A bear", "A stag"]],
     ["Which family says \"Winter is coming\"?", "The Starks", ["The Lannisters", "The Tyrells"]],
@@ -133,7 +133,7 @@ const ROUNDS = {
     ["What does Arya call her small sword?", "Needle", ["Pin", "Thorn"]],
     ["Who wrote the books?", "George R. R. Martin", ["J. R. R. Tolkien", "Stephen King"]]
   ]},
-  tvd: { name: "The Vampire Diaries", icon: "🦇", q: [
+  tvd: { name: "The Vampire Diaries", q: [
     ["Which town is the show set in?", "Mystic Falls", ["Forks", "Sunnydale"]],
     ["What is the surname of brothers Stefan and Damon?", "Salvatore", ["Cullen", "Lockwood"]],
     ["What is Elena's surname?", "Gilbert", ["Forbes", "Bennett"]],
@@ -145,7 +145,7 @@ const ROUNDS = {
     ["What does Tyler Lockwood turn into?", "A werewolf", ["A bat", "A zombie"]],
     ["Which spin-off show follows Klaus and his family?", "The Originals", ["Angel", "True Blood"]]
   ]},
-  bluey: { name: "Bluey", icon: "🐶", q: [
+  bluey: { name: "Bluey", q: [
     ["What is the name of Bluey's little sister?", "Bingo", ["Muffin", "Socks"]],
     ["What is Bluey's dad called?", "Bandit", ["Stripe", "Lucky"]],
     ["What is Bluey's mum called?", "Chilli", ["Pepper", "Ginger"]],
@@ -157,7 +157,7 @@ const ROUNDS = {
     ["When Bluey and Bingo dress up as grannies, what are they called?", "Janet and Rita", ["Pat and Sue", "Doris and Mabel"]],
     ["Which Australian city does Bluey live in?", "Brisbane", ["Sydney", "Perth"]]
   ]},
-  football: { name: "Football", icon: "⚽", q: [
+  football: { name: "Football", q: [
     ["How many players does each team have on the pitch?", "11", ["9", "15"]],
     ["What colour card sends a player off?", "Red", ["Yellow", "Blue"]],
     ["How long is a normal match, without extra time?", "90 minutes", ["60 minutes", "120 minutes"]],
@@ -169,7 +169,7 @@ const ROUNDS = {
     ["Which country won the men's World Cup in 2022?", "Argentina", ["France", "Germany"]],
     ["In which year did the England men's team win the World Cup?", "1966", ["1986", "1946"]]
   ]},
-  kpop: { name: "K-pop", icon: "🎤", q: [
+  kpop: { name: "K-pop", q: [
     ["What does the K in K-pop stand for?", "Korean", ["Kids", "Karaoke"]],
     ["How many members are in BTS?", "7", ["5", "9"]],
     ["How many members are in BLACKPINK?", "4", ["3", "6"]],
@@ -181,7 +181,7 @@ const ROUNDS = {
     ["Which BTS hit from 2020 is named after an explosive?", "Dynamite", ["Firework", "Boom"]],
     ["What is the capital city of South Korea?", "Seoul", ["Tokyo", "Beijing"]]
   ]},
-  anime: { name: "Anime", icon: "🍥", q: [
+  anime: { name: "Anime", q: [
     ["Which country does anime come from?", "Japan", ["China", "South Korea"]],
     ["What type of Pokémon is Pikachu?", "Electric", ["Fire", "Water"]],
     ["What are the two main colours of a normal Poké Ball?", "Red and white", ["Blue and yellow", "Green and black"]],
@@ -193,7 +193,7 @@ const ROUNDS = {
     ["What are Japanese comic books called?", "Manga", ["Origami", "Karaoke"]],
     ["In Demon Slayer, what is Tanjiro's sister called?", "Nezuko", ["Sakura", "Misty"]]
   ]},
-  disney: { name: "Disney and Pixar", icon: "🏰", q: [
+  disney: { name: "Disney and Pixar", q: [
     ["What is the name of the lion cub in The Lion King?", "Simba", ["Mufasa", "Scar"]],
     ["What is the cowboy in Toy Story called?", "Woody", ["Buzz", "Rex"]],
     ["What kind of fish is Nemo?", "A clownfish", ["A goldfish", "A swordfish"]],
@@ -205,7 +205,7 @@ const ROUNDS = {
     ["In Inside Out, what colour is Anger?", "Red", ["Green", "Blue"]],
     ["What is the family's surname in Encanto?", "Madrigal", ["Rivera", "Garcia"]]
   ]},
-  potter: { name: "Harry Potter", icon: "⚡", q: [
+  potter: { name: "Harry Potter", q: [
     ["What is the name of Harry's school?", "Hogwarts", null],
     ["What kind of animal is Hedwig?", "An owl", ["A cat", "A toad"]],
     ["What shape is Harry's scar?", "A lightning bolt", ["A star", "A moon"]],
@@ -217,7 +217,7 @@ const ROUNDS = {
     ["Which animal stands for Slytherin?", "A snake", ["A lion", "A badger"]],
     ["Who wrote the Harry Potter books?", "J. K. Rowling", ["Roald Dahl", "Jacqueline Wilson"]]
   ]},
-  gaming: { name: "Video Games", icon: "🎮", q: [
+  gaming: { name: "Video Games", q: [
     ["What is Mario's brother called?", "Luigi", ["Wario", "Toad"]],
     ["Which green Minecraft monster explodes?", "A Creeper", ["A Zombie", "A Slime"]],
     ["What kind of animal is Sonic?", "A hedgehog", ["A fox", "A porcupine"]],
@@ -229,7 +229,7 @@ const ROUNDS = {
     ["Which tool do you use to mine diamonds in Minecraft?", "A pickaxe", ["A shovel", "A hoe"]],
     ["How many players start a normal Fortnite Battle Royale match?", "100", ["50", "500"]]
   ]},
-  heroes: { name: "Superheroes", icon: "🦸", q: [
+  heroes: { name: "Superheroes", q: [
     ["What is Spider-Man's real name?", "Peter Parker", ["Clark Kent", "Bruce Wayne"]],
     ["What colour is the Hulk?", "Green", ["Blue", "Red"]],
     ["Which city does Batman protect?", "Gotham City", ["Metropolis", "New York"]],
@@ -241,7 +241,7 @@ const ROUNDS = {
     ["Which country is Black Panther king of?", "Wakanda", ["Asgard", "Atlantis"]],
     ["What does Wonder Woman's lasso make people do?", "Tell the truth", ["Fall asleep", "Dance"]]
   ]},
-  telly: { name: "Classic British Telly", icon: "📺", q: [
+  telly: { name: "Classic British Telly", q: [
     ["What is the pub in Coronation Street called?", "The Rovers Return", ["The Queen Vic", "The Woolpack"]],
     ["What is the pub in EastEnders called?", "The Queen Vic", ["The Rovers Return", "The Nag's Head"]],
     ["What is Del Boy's surname in Only Fools and Horses?", "Trotter", ["Boyce", "Fowler"]],
@@ -253,7 +253,7 @@ const ROUNDS = {
     ["What do Blue Peter viewers try to earn?", "A badge", ["A mug", "A medal"]],
     ["What trophy do Strictly winners get?", "The Glitterball", ["The Golden Shoe", "The Silver Star"]]
   ]},
-  food: { name: "Food and Drink", icon: "🍕", q: [
+  food: { name: "Food and Drink", q: [
     ["Which country does pizza come from?", "Italy", ["France", "America"]],
     ["Which dried fruit is made from grapes?", "Raisins", ["Dates", "Prunes"]],
     ["Which bean is chocolate made from?", "The cocoa bean", ["The coffee bean", "The kidney bean"]],
@@ -266,15 +266,15 @@ const ROUNDS = {
     ["Which drink is made from apples and is popular in Somerset?", "Cider", ["Sherry", "Ginger beer"]]
   ]},
 
-  emoji1: { name: "Emoji Films", emoji: true, q: [
-    ["🦁👑", "The Lion King"], ["🏠👦😱", "Home Alone"], ["🐟🔍🌊", "Finding Nemo"], ["🎈🏠👴", "Up"],
-    ["🕷️🧑", "Spider-Man"], ["🚢🧊💔", "Titanic"], ["🤠🚀🧸", "Toy Story"], ["🍫🏭🎫", "Charlie and the Chocolate Factory (or Willy Wonka)"],
-    ["🐀🧑‍🍳🧀", "Ratatouille"], ["🦖🏝️🚙", "Jurassic Park"]
+  emoji1: { name: "Guess the Film", emoji: true, q: [
+    ["f0", "The Lion King"], ["f1", "Home Alone"], ["f2", "Finding Nemo"], ["f3", "Up"],
+    ["f4", "Spider-Man"], ["f5", "Titanic"], ["f6", "Toy Story"], ["f7", "Charlie and the Chocolate Factory (or Willy Wonka)"],
+    ["f8", "Ratatouille"], ["f9", "Jurassic Park"]
   ]},
-  emoji2: { name: "Emoji Christmas Songs", emoji: true, q: [
-    ["🔔🔔🔔", "Jingle Bells"], ["🔴👃🦌", "Rudolph the Red-Nosed Reindeer"], ["🤫🌙", "Silent Night"], ["⛄🥶", "Frosty the Snowman"],
-    ["🚗🏠🎄", "Driving Home for Christmas"], ["⬜🎄", "White Christmas"], ["👀👩💋🎅", "I Saw Mommy Kissing Santa Claus"], ["🥁👦", "Little Drummer Boy"],
-    ["👑👑👑🐫", "We Three Kings"], ["🎅🏙️🔜", "Santa Claus Is Comin' to Town"]
+  emoji2: { name: "Guess the Christmas Song", emoji: true, q: [
+    ["s0", "Jingle Bells"], ["s1", "Rudolph the Red-Nosed Reindeer"], ["s2", "Silent Night"], ["s3", "Frosty the Snowman"],
+    ["s4", "Driving Home for Christmas"], ["s5", "White Christmas"], ["s6", "I Saw Mommy Kissing Santa Claus"], ["s7", "Little Drummer Boy"],
+    ["s8", "We Three Kings"], ["s9", "Santa Claus Is Comin' to Town"]
   ]}
 };
 
@@ -286,8 +286,8 @@ const QUIZZES = {
 const TOPICS = ["friends", "got", "tvd", "bluey", "football", "kpop", "anime", "disney", "potter", "gaming", "heroes", "telly", "food"];
 
 const GAMES = {
-  emoji:  { name: "Emoji Guess", icon: "🎬", blurb: "Guess it from the little pictures" },
-  stand:  { name: "Stand or Sit", icon: "🧍", blurb: "True or false. Last one in wins",
+  emoji:  { name: "Picture Guess", blurb: "Guess the film or song from a picture" },
+  stand:  { name: "Stand or Sit", blurb: "True or false. Last one in wins",
     how: ["Everyone stands up.", "Read the sentence out loud.", "Players stay standing for TRUE, or sit down for FALSE.", "The answer is on your screen. Anyone wrong is out."],
     items: [
       ["Penguins live at the North Pole.", "False", "Almost all wild penguins live in the southern half of the world."],
@@ -307,7 +307,7 @@ const GAMES = {
       ["The Statue of Liberty was a gift from Spain.", "False", "It was a gift from France."],
       ["Carrots can be purple.", "True"]
     ]},
-  closest: { name: "Closest Wins", icon: "🎯", blurb: "Guess the number. Nearest gets the point",
+  closest: { name: "Closest Wins", blurb: "Guess the number. Nearest gets the point",
     how: ["Read the question out loud.", "Each team says one number.", "The answer is on your screen.", "Tap the team that was closest."],
     items: [
       ["How many gifts are given in total in The Twelve Days of Christmas?", "364"],
@@ -321,8 +321,8 @@ const GAMES = {
       ["How old was Queen Elizabeth II when she died?", "96"],
       ["What is the total age of everyone in this room?", "Add it up together!", "Go round the room and each say your age."]
     ]},
-  clues: { name: "Mystery Clues", icon: "🕵️", blurb: "Who or what am I? Guess early for more points",
-    how: ["Read out the first clue.", "The first to ring their bell can guess.", "If nobody gets it, tap Next clue.", "Right on clue 1 gets 4 points. On the last clue, 1 point."],
+  clues: { name: "Mystery Clues", blurb: "Who or what am I? Guess early for more points",
+    how: ["Read out the first clue.", "The first to press can guess.", "If nobody gets it, tap Next clue.", "Right on clue 1 gets 4 points. On the last clue, 1 point."],
     items: [
       [["I am very old and I travel a lot.", "I only work one night a year.", "I like mince pies.", "I say ho ho ho."], "Father Christmas"],
       [["I came to London from another country.", "I wear a hat and a blue coat.", "I love marmalade.", "I am a bear from Peru."], "Paddington"],
@@ -335,13 +335,13 @@ const GAMES = {
       [["I hardly ever speak.", "I drive a small green car.", "I love my teddy bear.", "I once got a turkey stuck on my head."], "Mr Bean"],
       [["I live under the sea.", "I work in a kitchen.", "My best friend is a starfish.", "I live in a pineapple."], "SpongeBob SquarePants"]
     ]},
-  charades: { name: "Christmas Charades", icon: "🎭", blurb: "Act it out. No talking", secs: 60,
+  charades: { name: "Christmas Charades", blurb: "Act it out. No talking", secs: 60,
     how: ["Give the phone to one player.", "They act out the word. No talking.", "Their team shouts out guesses.", "Tap Got it for each right answer. You have 60 seconds."],
     items: ["Wrapping a present", "Building a snowman", "Pulling a cracker", "Santa stuck in a chimney", "Ice skating", "A reindeer", "Carving the turkey", "Decorating the tree", "Falling asleep on the sofa", "Eating a sprout you hate", "Having a snowball fight", "The Grinch", "Singing carols", "Opening a bad present", "A penguin", "An elf making toys", "Hanging up a stocking", "Riding a sleigh", "Putting up the star", "A robin", "Kissing under the mistletoe", "Untangling the lights", "Doing the washing up", "A gingerbread man", "Elsa from Frozen", "Playing football", "Spider-Man", "A dinosaur", "Brushing your teeth", "Taking a selfie", "A melting snowman", "Harry Potter", "Walking the dog in the snow", "Peeling potatoes", "Playing a video game", "A ballet dancer", "Eating too much", "Building toys with no instructions", "A sneaky cat in the tree", "Dancing at a party"] },
-  hum: { name: "Hum That Tune", icon: "🎶", blurb: "Hum it. Your team guesses the song", secs: 60,
+  hum: { name: "Hum That Tune", blurb: "Hum it. Your team guesses the song", secs: 60,
     how: ["Give the phone to one player.", "They hum the song. No words.", "Their team shouts out guesses.", "Tap Got it for each right answer. You have 60 seconds."],
     items: ["Jingle Bells", "Let It Go", "Last Christmas", "Baby Shark", "Dancing Queen", "Happy Birthday to You", "We Will Rock You", "Rudolph the Red-Nosed Reindeer", "Shake It Off", "Silent Night", "Mamma Mia", "Gangnam Style", "We Wish You a Merry Christmas", "Bohemian Rhapsody", "Twinkle Twinkle Little Star", "Golden (KPop Demon Hunters)", "Sweet Caroline", "Deck the Halls", "The Friends theme tune", "Wannabe", "All I Want for Christmas Is You", "Old MacDonald Had a Farm", "The EastEnders theme tune", "Three Lions", "Hey Jude", "Frosty the Snowman", "Shape of You", "The Bluey theme tune", "Uptown Funk", "The Game of Thrones theme tune", "Merry Xmas Everybody", "Hakuna Matata", "YMCA", "The Harry Potter theme tune", "Away in a Manger", "Dynamite"] },
-  name3: { name: "Quick! Name Three", icon: "⏱️", blurb: "Name three things in 10 seconds", secs: 10,
+  name3: { name: "Quick! Name Three", blurb: "Name three things in 10 seconds", secs: 10,
     how: ["Choose one player.", "Read out what they must name, then tap Start.", "They have 10 seconds to say three things.", "Three right answers gets 1 point."],
     items: ["Christmas films", "Things on a Christmas dinner", "Santa's reindeer", "Christmas songs", "Things on a Christmas tree", "Chocolate bars", "Football teams", "Disney films", "Pizza toppings", "Things in a bathroom", "Animals with four legs", "Countries in Europe", "Singers", "Superheroes", "Ice cream flavours", "TV programmes", "Things you wear in the snow", "Pokémon", "Fruits that are not red", "Things that are green", "Characters from Friends", "Board games", "Harry Potter characters", "Things with wheels", "Dog breeds", "Boy bands or girl groups", "Things in a fridge", "Video games", "Kinds of cheese", "Things that fly", "Bluey characters", "Crisp flavours"] }
 };

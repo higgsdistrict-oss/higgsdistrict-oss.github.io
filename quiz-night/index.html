@@ -34,12 +34,24 @@ h1{font-size:40px}h2{font-size:26px}
 .back svg{width:20px;height:20px}
 .count{color:var(--blush);font-weight:600;font-variant-numeric:tabular-nums}
 /* home */
-.quiz{display:grid;grid-template-columns:1fr 88px;align-items:center;gap:10px;width:100%;text-align:left;border-radius:22px;padding:20px 16px 20px 22px;margin-bottom:12px;color:var(--ink);min-height:122px}
-.quiz span{display:block;margin-top:5px;font-size:17px}
-.quiz svg{width:88px;height:88px}
+.quiz{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:22px;padding:18px 18px 18px 22px;margin-bottom:12px;color:var(--ink);min-height:124px}
+.quiz div{flex:1;min-width:0}.quiz img{width:88px;height:88px;flex:none}
+img{display:block;color:transparent;-webkit-user-drag:none;object-fit:contain}
+.quiz img,.tile img,.half img,.hd img,.pb img,.ic,img.top{filter:drop-shadow(0 4px 5px rgba(43,10,16,.28))}
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}.hd div{flex:1;min-width:0}.hd .lead{margin-bottom:0}.hd img{width:92px;height:92px;flex:none}
+img.top{width:84px;height:84px;min-height:0;flex:none;margin:0 0 12px}
+.cup{width:120px;height:120px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;background:var(--cream);color:var(--ink);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.tile img{width:64px;height:64px}
+.tile strong{display:block;font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.01em}.tile small{display:block;font-size:16px;line-height:1.25;color:var(--soft);margin-top:4px}
+.tile em{position:absolute;top:14px;right:14px;font-style:normal;font-size:16px;font-weight:700;color:var(--navy)}
+.bi{width:1.4em;height:1.4em;display:inline-block;vertical-align:-.36em;margin-right:.35em}
+.quiz span{display:block;margin-top:5px;font-size:16px;line-height:1.3}
 .berry{background:var(--cream)}.sky{background:var(--sky)}.gold{background:var(--gold)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.half{background:var(--page2);color:var(--cream);border-radius:22px;padding:18px;text-align:left;min-height:112px}
+.half{background:var(--page2);color:var(--cream);border-radius:22px;padding:16px 18px 18px;text-align:left}.half img{width:58px;height:58px;margin-bottom:10px}
+.pb img{width:52px;height:52px;flex:none}.pb span{flex:1}
 .half h2{font-size:23px}.half span{display:block;margin-top:5px;font-size:16px;color:var(--blush)}
 .resume{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--gold);border-radius:18px;padding:13px 18px;margin-bottom:14px;font-weight:600}
 .resume small{display:block;font-size:16px;font-weight:400;color:var(--blush)}
@@ -47,7 +59,7 @@ h1{font-size:40px}h2{font-size:26px}
 /* lists */
 .list{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--cream);color:var(--ink);border-radius:18px;padding:14px 18px;min-height:76px}
-.row .ic{font-size:30px;width:38px;text-align:center;flex:none;line-height:1}
+.row .ic{width:46px;height:46px;flex:none}
 .row .num{font:600 28px var(--sans);width:38px;text-align:center;flex:none;color:var(--berry)}
 .row strong{font:700 21px/1.2 var(--sans);display:block}
 .row small{display:block;font-size:16px;color:var(--soft);margin-top:2px}
@@ -76,7 +88,7 @@ h1{font-size:40px}h2{font-size:26px}
 .qr{background:#fff;border-radius:22px;padding:10px;margin:0 auto 14px;width:min(100%,46dvh)}.qr svg{display:block;width:100%}
 .x2{width:48px;height:48px;font-size:26px;color:var(--soft);flex:none;margin-right:-10px}
 .fact{color:var(--soft);margin-top:10px}
-.emo{font-size:clamp(54px,17vw,84px);line-height:1.25;text-align:center}
+.emo{width:100%;max-width:46dvh;aspect-ratio:1;border-radius:20px;margin:0 auto}.emo.sm{width:auto;max-height:none;height:clamp(80px,17dvh,150px);border-radius:16px}
 .center{text-align:center;align-items:center}
 .how{padding-left:0;list-style:none;counter-reset:h;display:grid;gap:14px;margin-top:20px;font-size:20px}
 .how li{counter-increment:h;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.35}
@@ -119,7 +131,8 @@ dialog p{margin:8px 0 20px}dialog .btn{margin-top:10px}dialog .alt{background:#e
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media (max-height:700px){.ans{margin-top:12px;padding-top:12px}.who{margin-top:12px}.who button{min-height:52px}.fact{margin-top:6px;font-size:16px;line-height:1.3}.no{margin-bottom:8px}.card{min-height:300px;padding:18px}.q{font-size:26px}.opts{margin-top:14px;gap:8px}.opts{margin-top:10px;gap:6px}.opts li{min-height:42px;padding:4px 10px;font-size:18px}.play .q{font-size:24px}.who button{min-height:48px}.who p{margin-bottom:6px}.btn{min-height:56px}.btn.alt{min-height:50px}}
 .ok{display:block;font-size:26px;font-weight:800;margin-bottom:6px}
-@media (max-height:660px){.card{padding:12px 16px}.q{font-size:24px}.play .q{font-size:22px}.opts li{min-height:38px}.btn.alt{min-height:46px}.ok{font-size:22px;margin-bottom:2px}}
+@media (max-height:700px){img.top{width:64px;height:64px;margin-bottom:8px}.emo.sm{height:84px}.emo{max-width:40dvh}}
+@media (max-height:660px){img.top{display:none}.card{padding:12px 16px}.q{font-size:24px}.play .q{font-size:22px}.opts li{min-height:38px}.btn.alt{min-height:46px}.ok{font-size:22px;margin-bottom:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}button:active{transform:none}}
 @media (max-height:880px){.play{padding:14px 18px}.play .no{margin-bottom:6px}.play .q{font-size:26px}.play .opts{margin-top:12px;gap:6px}.play .opts li{min-height:46px}.play .fact{margin-top:8px;font-size:16px;line-height:1.3}.play .who{margin-top:14px}.play .who button{min-height:52px}}
 @media (max-height:700px){.play{padding:10px 16px}.play .q{font-size:23px}.play .opts li{min-height:40px}.play .who{margin-top:10px}.play .who button{min-height:48px}.play .opts~.fact{display:none}}
@@ -148,13 +161,10 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object'){
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const go=h=>{const n='#'+h;if((location.hash||'#')===n)render();else location.hash=h};
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-const ART={
- xmas:'<svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 10 62 34H53L69 55H57L74 76H14L31 55H19L35 34H26Z" fill="#b92f2a"/><circle cx="44" cy="10" r="6" fill="#f2b84b"/><circle cx="38" cy="42" r="4" fill="#fff8ea"/><circle cx="51" cy="50" r="4" fill="#f2b84b"/><circle cx="34" cy="66" r="4" fill="#f2b84b"/><circle cx="54" cy="67" r="4" fill="#fff8ea"/></svg>',
- gk:'<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="42" r="30" fill="#1f3a66"/><g fill="none" stroke="#bfdfe4" stroke-width="3"><ellipse cx="44" cy="42" rx="13" ry="30"/><path d="M14 42H74M19 27H69M19 57H69"/></g><path d="M30 80H58" stroke="#1f3a66" stroke-width="6" stroke-linecap="round"/></svg>',
- music:'<svg viewBox="0 0 88 88" aria-hidden="true"><path d="M34 64V20L70 12V56" fill="none" stroke="#1f3a66" stroke-width="6" stroke-linejoin="round"/><path d="M34 32 70 24" stroke="#1f3a66" stroke-width="6"/><ellipse cx="25" cy="66" rx="12" ry="9" fill="#b92f2a"/><ellipse cx="61" cy="58" rx="12" ry="9" fill="#b92f2a"/></svg>'};
+const pic=(n,c='')=>`<img class="${c}" src="art/${n}.webp" alt="" draggable="false">`;
 const top_=(back,label,right='')=>`<div class="top"><button class="back" data-go="${back}">${BACK}${label}</button><span class="count">${right}</span></div>`;
 const bar=p=>`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>`;
-const parent=id=>{for(const k in QUIZZES)if(QUIZZES[k].rounds.includes(id))return['quiz/'+k,QUIZZES[k].name];return id.startsWith('emoji')?['emoji','Emoji Guess']:['topics','Topics']};
+const parent=id=>{for(const k in QUIZZES)if(QUIZZES[k].rounds.includes(id))return['quiz/'+k,QUIZZES[k].name];return id.startsWith('emoji')?['emoji','Picture Guess']:['topics','Topics']};
 // Same option order on every phone: order comes from the question text, not from chance.
 function options(q){if(!q[2])return null;const a=[q[1],...q[2]];if(a.every(x=>/^\d+$/.test(x)))return a.sort((x,y)=>x-y);
   let h=2166136261;for(const c of q[0])h=Math.imul(h^c.codePointAt(0),16777619);
@@ -162,21 +172,24 @@ function options(q){if(!q[2])return null;const a=[q[1],...q[2]];if(a.every(x=>/^
   for(let i=a.length-1;i>0;i--){const j=rnd()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 // The quiz master sees the right answer straight away. Players must not see this screen.
 const optHtml=q=>`<ul class="opts">${options(q).map((x,i)=>`<li class="${x===q[1]?'right':''}"><b>${'ABC'[i]}</b><span>${esc(x)}</span>${x===q[1]?'<em>✓ Answer</em>':''}</li>`).join('')}</ul>`;
-// Emoji rounds have two screens per question, because the players look at the phone.
+// Picture rounds have two screens per question, because the players look at the phone.
 const last=id=>(ROUNDS[id].emoji?2:1)*ROUNDS[id].q.length;
 
 function home(){const l=S.last,n=l&&ROUNDS[l],st=l&&S.steps[l]||0;
   return `<h1 style="margin-top:10px">Christmas Quiz Night</h1><p class="lead">Read the question out loud. The first to buzz answers.</p>
   ${n&&st>0?`<button class="resume" data-go="r/${l}"><span>Carry on<small>${esc(n.name)}, ${where(l)}</small></span><b>Go</b></button>`:''}
-  <button class="resume" data-go="buzz"><span>Phone buzzers<small>${BZ.on()?(BZ.st?BZ.st.players.length+' joined. Tap to see the code':'On. Tap to see the code'):'Players scan a code to get a Christmas buzzer'}</small></span><b>${BZ.on()?'Open':'Set up'}</b></button>
-  ${Object.entries(QUIZZES).map(([k,z])=>`<button class="quiz ${z.color}" data-go="quiz/${k}"><div><h2>${z.name}</h2><span>${z.blurb}</span></div>${ART[k]}</button>`).join('')}
-  <div class="two"><button class="half" data-go="topics"><h2>Pick a topic</h2><span>Friends, Bluey, football and more</span></button>
-  <button class="half" data-go="games"><h2>Party games</h2><span>Charades, humming and more</span></button></div>`}
-const roundRow=(id,i)=>{const r=ROUNDS[id],s0=S.steps[id]||0,st=s0>last(id)?0:s0;return `<button class="row" data-go="${st>0?'resume':'r'}/${id}">${r.icon?`<span class="ic">${r.icon}</span>`:`<span class="num">${i+1}</span>`}<span class="t"><strong>${esc(r.name)}</strong><small>${st>0?'Started. Tap to carry on':r.q.length+' questions'}</small></span>${S.done[id]&&!st?'<span class="done">Played</span>':''}</button>`};
-const quiz=k=>`${top_('','Home')}<h1>${QUIZZES[k].name}</h1><p class="lead">Three rounds. Start with round 1.</p><div class="list">${QUIZZES[k].rounds.map(roundRow).join('')}</div>`;
-const topics=()=>`${top_('','Home')}<h1>Pick a topic</h1><p class="lead">Each one is 10 questions.</p><div class="list">${TOPICS.map(roundRow).join('')}</div>`;
-const games=()=>`${top_('','Home')}<h1>Party games</h1><p class="lead">Tap a game to see how to play.</p><div class="list">${Object.entries(GAMES).map(([k,g])=>`<button class="row" data-go="${k==='emoji'?'emoji':'g/'+k}"><span class="ic">${g.icon}</span><span class="t"><strong>${g.name}</strong><small>${g.blurb}</small></span></button>`).join('')}</div>`;
-const emoji=()=>`${top_('games','Games')}<h1>Emoji Guess</h1><p class="lead">Turn your phone round so everyone can see. The first bell answers.</p><div class="list">${['emoji1','emoji2'].map(roundRow).join('')}</div>`;
+  <button class="resume pb" data-go="buzz">${pic('buzz')}<span>Phone buzzers<small>${BZ.on()?(BZ.st?BZ.st.players.length+' joined. Tap to see the code':'On. Tap to see the code'):'Players scan a code to get a Christmas buzzer'}</small></span><b>${BZ.on()?'Open':'Set up'}</b></button>
+  ${Object.entries(QUIZZES).map(([k,z])=>`<button class="quiz ${z.color}" data-go="quiz/${k}"><div><h2>${z.name}</h2><span>${z.blurb}</span></div>${pic(k)}</button>`).join('')}
+  <div class="two"><button class="half" data-go="topics">${pic('friends')}<h2>Pick a topic</h2><span>Friends, Bluey, football and more</span></button>
+  <button class="half" data-go="games">${pic('charades')}<h2>Party games</h2><span>Charades, humming and more</span></button></div>`}
+const tile=(go,img,name,note,mark)=>`<button class="tile" data-go="${go}">${pic(img)}<span><strong>${esc(name)}</strong><small>${note}</small></span>${mark||''}</button>`;
+const roundRow=(id,i)=>{const r=ROUNDS[id],s0=S.steps[id]||0,st=s0>last(id)?0:s0,go=`${st>0?'resume':'r'}/${id}`,note=st>0?'Tap to carry on':r.q.length+' questions',done=S.done[id]&&!st;
+  if(TOPICS.includes(id)||r.emoji)return tile(go,r.emoji?(id==='emoji1'?'emoji':'music'):id,r.name,note,done?'<em>Played</em>':'');
+  return `<button class="row" data-go="${go}"><span class="num">${i+1}</span><span class="t"><strong>${esc(r.name)}</strong><small>${note}</small></span>${done?'<span class="done">Played</span>':''}</button>`};
+const quiz=k=>`${top_('','Home')}<div class="hd"><div><h1>${QUIZZES[k].name}</h1><p class="lead">Three rounds. Start with round 1.</p></div>${pic(k)}</div><div class="list">${QUIZZES[k].rounds.map(roundRow).join('')}</div>`;
+const topics=()=>`${top_('','Home')}<h1>Pick a topic</h1><p class="lead">Each one is 10 questions.</p><div class="tiles">${TOPICS.map(roundRow).join('')}</div>`;
+const games=()=>`${top_('','Home')}<h1>Party games</h1><p class="lead">Tap a game to see how to play.</p><div class="tiles">${Object.entries(GAMES).map(([k,g])=>tile(k==='emoji'?'emoji':'g/'+k,k,g.name,g.blurb)).join('')}</div>`;
+const emoji=()=>`${top_('games','Games')}<h1>Picture Guess</h1><p class="lead">Turn your phone round so everyone can see. The first to buzz answers.</p><div class="tiles">${['emoji1','emoji2'].map(roundRow).join('')}</div>`;
 
 const where=id=>{const s=S.steps[id]|0;return s>last(id)?'the end':'question '+(ROUNDS[id].emoji?s+1>>1:s)};
 const resume=id=>{const[pb,pn]=parent(id);return `${top_(pb,pn)}<div class="card in center"><h1>${esc(ROUNDS[id].name)}</h1><p style="margin-top:14px;font-size:21px">You stopped at ${where(id)}.</p></div><div class="acts"><button class="btn" data-go="r/${id}">Carry on</button><button class="btn alt" data-again="${id}">Start from question 1</button></div>`};
@@ -189,11 +202,11 @@ const board=()=>`<div class="podium">${[...S.teams].sort((a,b)=>b.pts-a.pts).map
 
 /* A round: start screen, then question and answer in turn, then the scores */
 function round(id){const r=ROUNDS[id],n=r.q.length,[pb,pn]=parent(id);let s=S.steps[id]|0;const end=last(id);if(s<0||s>end+1)s=S.steps[id]=0;
-  const teams=S.teams.length,T=c=>top_(pb,pn,c)+bar(s/(end+1)),back='<button class="btn alt" data-step="-1">Back</button>';
-  if(s===0)return `${top_(pb,pn)}<div class="card in">${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>${BZ.on()?'Your screen shows who pressed first.':'The first to ring their bell answers.'}</li><li>${r.emoji?'Tap Show answer to check it.':'The right answer is on your screen. Do not let the players see it.'}</li><li>Tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-go="buzz">Use phone buzzers</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
+  const z0=Object.keys(QUIZZES).find(k=>QUIZZES[k].rounds.includes(id)),teams=S.teams.length,T=c=>top_(pb,pn,c)+bar(s/(end+1)),back='<button class="btn alt" data-step="-1">Back</button>';
+  if(s===0)return `${top_(pb,pn)}<div class="card in">${pic(z0?z0:r.emoji?'emoji':id,'top')}${S.done[id]?'<p class="no">You have played this round</p>':''}<h1>${esc(r.name)}</h1><ol class="how"><li>${r.emoji?'Show the pictures to everyone.':'Read the question out loud.'}</li><li>${BZ.on()?'Your screen shows who pressed first.':'The first to press answers.'}</li><li>${r.emoji?'Tap Show answer to check it.':'The right answer is on your screen. Do not let the players see it.'}</li><li>Tap who got it right.</li></ol></div><div class="acts">${teams?'<button class="btn" data-step="1">Start</button>':`<button class="btn" data-setup="${id}">Add the teams first</button><button class="btn alt" data-go="buzz">Use phone buzzers</button><button class="btn alt" data-step="1">Start without scores</button>`}</div>`;
   const f=BZ.first();if(s<=end){const i=r.emoji?s-1>>1:s-1,q=r.q[i],c=`${i+1} of ${n}`;
-    if(r.emoji&&s%2)return `${T(c)}<div class="card in center"><p class="no">Question ${i+1}</p><p class="emo">${q[0]}</p></div><div class="acts">${BZ.bar()}<button class="btn" data-step="1">Show answer</button>${back}</div>`;
-    return `${T(c)}<div class="card in play">${r.emoji?`<p class="emo" style="font-size:44px">${q[0]}</p>`:`<p class="no">Question ${i+1}</p><p class="q">${esc(q[0])}</p>`}${q[2]?optHtml(q):`<div class="ans"><p>The answer is</p><p class="big">${esc(q[1])}</p></div>`}${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}${f?'':chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${BZ.bar()}${f?judge(id,i,1,f):back+(teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`)}</div>`}
+    if(r.emoji&&s%2)return `${T(c)}<div class="card in center"><p class="no">Question ${i+1}. What ${id==='emoji1'?'film':'song'} is this?</p><img class="emo" src="art/big/${q[0]}.webp" alt="Picture clue" draggable="false"></div><div class="acts">${BZ.bar()}<button class="btn" data-step="1">Show answer</button>${back}</div>`;
+    return `${T(c)}<div class="card in play">${r.emoji?`<img class="emo sm" src="art/big/${q[0]}.webp" alt="" draggable="false">`:`<p class="no">Question ${i+1}</p><p class="q">${esc(q[0])}</p>`}${q[2]?optHtml(q):`<div class="ans"><p>The answer is</p><p class="big">${esc(q[1])}</p></div>`}${q[3]?`<p class="fact">${esc(q[3])}</p>`:''}${f?'':chips(id,i,1,'Who got it right?')}</div><div class="acts pair">${BZ.bar()}${f?judge(id,i,1,f):back+(teams?`<button class="btn" data-aw="${id}|${i}|1|0">Nobody got it</button>`:`<button class="btn" data-step="1">${i===n-1?'Finish round':'Next question'}</button>`)}</div>`}
   const z=Object.values(QUIZZES).find(z=>z.rounds.includes(id)),nx=z&&z.rounds[z.rounds.indexOf(id)+1];
   return `${T('')}<div class="card in center"><h1>Round finished</h1>${teams?board():'<p style="margin-top:14px;font-size:21px">Well done, everyone.</p>'}</div><div class="acts">${nx?`<button class="btn" data-finish="r/${nx}">Next round</button>`:teams?'<button class="btn" data-finish="winner">Show the winner</button>':`<button class="btn" data-finish="${pb}">Choose another</button>`}<div class="pair">${back}${nx||!teams?'<button class="btn alt" data-finish="scores">Scores</button>':`<button class="btn alt" data-finish="${pb}">Choose another</button>`}</div></div>`}
 
@@ -204,7 +217,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const decks={};const draw=k=>{if(!decks[k]||!decks[k].length)decks[k]=shuffle(GAMES[k].items);return decks[k].pop()};
 function game(k){const g=GAMES[k];if(!G||G.k!==k)G={k,m:'intro',i:0,show:false,clue:0};
   const T=c=>tick?`<div class="top"><span class="count">${g.name}</span><span class="count">${c||''}</span></div>`:top_('games','Games',c||'');
-  if(G.m==='intro')return `${T()}<div class="card in"><h1>${g.name}</h1><ol class="how">${g.how.map(h=>`<li>${h}</li>`).join('')}</ol></div><div class="acts">${S.games[k]>0&&S.games[k]<g.items.length&&!g.secs?`<button class="btn" data-g="carry">Carry on from number ${S.games[k]+1}</button><button class="btn alt" data-g="start">Start from number 1</button>`:'<button class="btn" data-g="start">Start</button>'}</div>`;
+  if(G.m==='intro')return `${T()}<div class="card in">${pic(k,'top')}<h1>${g.name}</h1><ol class="how">${g.how.map(h=>`<li>${h}</li>`).join('')}</ol></div><div class="acts">${S.games[k]>0&&S.games[k]<g.items.length&&!g.secs?`<button class="btn" data-g="carry">Carry on from number ${S.games[k]+1}</button><button class="btn alt" data-g="start">Start from number 1</button>`:'<button class="btn" data-g="start">Start</button>'}</div>`;
   if(G.m==='end')return `${T()}<div class="card in center"><h1>That's all of them!</h1><p style="margin-top:14px;font-size:21px">Add the points, or play again.</p></div><div class="acts"><button class="btn" data-go="scores">Add the scores</button><button class="btn alt" data-g="again">Play again</button></div>`;
   if(k==='stand'||k==='closest'){G.show=true;const it=g.items[G.i],n=g.items.length;return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card ${G.show?'':'in'}"><p class="no">${k==='stand'?'True or false?':'Each team says a number'}</p><p class="q">${esc(it[0])}</p>${G.show?`<div class="ans"><p>The answer is</p><p class="big">${esc(it[1])}</p>${it[2]?`<p class="fact">${esc(it[2])}</p>`:''}</div>${k==='closest'?chips('@closest',G.i,1,'Who was closest?'):''}`:''}</div><div class="acts">${G.show?(k==='closest'&&S.teams.length?`<button class="btn" data-aw="@closest|${G.i}|1|0">Nobody</button>`:'<button class="btn" data-g="next">Next</button>'):'<button class="btn" data-g="show">Show answer</button>'}${G.show&&k==='closest'?PAIR:'<button class="btn alt" data-g="prev">Back</button>'}</div>`}
   if(k==='clues'){const f=BZ.first(),it=g.items[G.i],n=g.items.length,p=4-G.clue,no=S.teams.length?`<button class="btn" data-aw="@clues|${G.i}|1|0">Nobody got it</button>`:'<button class="btn" data-g="next">Next mystery</button>';return `${T(`${G.i+1} of ${n}`)}${bar((G.i+1)/n)}<div class="card play"><p class="no">Clue ${G.clue+1}, for ${p} point${p>1?'s':''}</p><ul class="clues">${it[0].slice(0,G.clue+1).map((c,i)=>`<li class="${i<G.clue?'old':''}">${esc(c)}</li>`).join('')}</ul><div class="ans"><p>The answer is</p><p class="big">${esc(it[1])}</p></div>${f?'':chips('@clues',G.i,p,'Who got it right?')}</div><div class="acts">${BZ.bar()}${f?`<div class="pair">${judge('@clues',G.i,p,f)}</div>`:G.clue<3?'<button class="btn" data-g="clue">Next clue</button>':no}${PAIR}</div>`}
@@ -237,7 +250,7 @@ const scores=()=>`<h1 style="margin-top:10px">Scores</h1><p class="lead">${S.tea
  <form class="add" id="addf"><input id="nm" maxlength="24" placeholder="Team name (optional)" aria-label="Player or team name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="btn">Add</button></form>
  ${S.teams.length?`<button class="btn${S.next||fromGame?' alt':''}" data-go="winner">Show the winner</button><button class="btn alt" style="margin-top:10px" data-reset="1">Start scores again</button>`:''}`;
 function winner(){const t=[...S.teams].sort((a,b)=>b.pts-a.pts);if(!t.length)return scores();const w=t.filter(x=>x.pts===t[0].pts),tie=w.length>1;
-  return `${top_('scores','Scores')}<div class="card in center"><p class="no">${tie?"It's a draw!":'The winner is'}</p><h1 style="font-size:${w.length>2?28:44}px">${w.map(x=>esc(x.name)).join(' and ')}</h1><p style="font-size:21px;margin-top:10px">${t[0].pts} ${t[0].pts===1?'point':'points'}${tie?'. Ask one more question. The closest guess wins.':''}</p><div class="podium">${t.slice(w.length).map(x=>`<div><span>${t.findIndex(y=>y.pts===x.pts)+1}. ${esc(x.name)}</span><b>${x.pts}</b></div>`).join('')}</div></div><div class="acts">${tie?'<button class="btn" data-tie="1">Play a tie-break question</button>':'<button class="btn" data-go="">Play something else</button>'}</div>`}
+  return `${top_('scores','Scores')}<div class="card in center">${pic('winner','cup')}<p class="no">${tie?"It's a draw!":'The winner is'}</p><h1 style="font-size:${w.length>2?28:44}px">${w.map(x=>esc(x.name)).join(' and ')}</h1><p style="font-size:21px;margin-top:10px">${t[0].pts} ${t[0].pts===1?'point':'points'}${tie?'. Ask one more question. The closest guess wins.':''}</p><div class="podium">${t.slice(w.length).map(x=>`<div><span>${t.findIndex(y=>y.pts===x.pts)+1}. ${esc(x.name)}</span><b>${x.pts}</b></div>`).join('')}</div></div><div class="acts">${tie?'<button class="btn" data-tie="1">Play a tie-break question</button>':'<button class="btn" data-go="">Play something else</button>'}</div>`}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,p=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.7,s:5+Math.random()*7,v:2.5+Math.random()*3.5,a:Math.random()*6,c:['#b92f2a','#f2b84b','#bfdfe4','#1f3a66'][Math.random()*4|0]}));document.body.append(c);const t0=performance.now();
   (function f(t){x.clearRect(0,0,W,H);for(const q of p){q.y+=q.v;q.a+=.08;x.save();x.translate(q.x+Math.sin(q.a)*12,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()}if(t-t0<4500&&c.isConnected)requestAnimationFrame(f);else c.remove()})(t0)}
 const help=()=>`<h1 style="margin-top:10px">Help</h1><p class="lead">You cannot break anything. Your place is saved.</p>
@@ -273,7 +286,7 @@ function render(){const h=location.hash.slice(1),[a,b]=h.split('/');let html,nav
   document.querySelectorAll('nav button').forEach(x=>{const g=x.dataset.go,on=g===a||(g===''&&!['scores','help'].includes(a));on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
   if(h!==lastHash||(!quiet&&(a==='r'||a==='g')))scrollTo(0,0);else if(quiet)scrollTo(0,y);
   if(a!=='winner')document.querySelectorAll('canvas').forEach(c=>c.remove());
-  if(a==='help'&&window.caches)caches.match('questions.js').then(x=>{const o=$('#off');if(o)o.textContent=x?'This phone is ready. The app works without internet.':'Not saved on this phone yet. Stay on the internet and open the app again.'}).catch(()=>{});
+  if(a==='help'&&window.caches)caches.match('art/buzz.webp').then(x=>{const o=$('#off');if(o)o.textContent=x?'This phone is ready. The app works without internet.':'Not saved on this phone yet. Stay on the internet and open the app again.'}).catch(()=>{});
   lastHash=h}
 let tt;function toast(msg,undo){const t=$('#toast');clearTimeout(tt);t.innerHTML=`<span>${esc(msg)}</span><button>Undo</button>`;t.hidden=false;t.querySelector('button').onclick=()=>{undo();t.hidden=true;save();render()};tt=setTimeout(()=>t.hidden=true,4500)}
 function pad(t){const d=$('#dlg');d.innerHTML=`<h2 tabindex="-1" autofocus style="outline:0">${esc(t.name)}</h2><p>How many points did they get?</p><div class="pad">${Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div><button class="btn alt" id="n">Cancel</button>`;

@@ -18,18 +18,18 @@ const BZ={st:null,up:false,net:null,seen:'',want:{mode:'lobby',key:''},
   sync(mode,key=''){if(mode===BZ.want.mode&&key===BZ.want.key)return;BZ.want={mode,key};if(BZ.net)BZ.net.send({t:'mode',mode,key})},
   wrong(){if(BZ.st&&BZ.net)BZ.net.send({t:'wrong',n:BZ.st.n})},
   kick(p){if(p&&S.room){(S.gone=S.gone||[]).push(p);if(BZ.net)BZ.net.send({t:'kick',p})}},
-  icon:t=>{const x=t.p&&BZ.st&&BZ.st.players.find(x=>x.p===t.p);return x?Snd.list[x.snd].icon+' ':''},
+  icon:t=>{const x=t.p&&BZ.st&&BZ.st.players.find(x=>x.p===t.p);return x?`<img class="bi" src="art/b${x.snd}.webp" alt="">`:''},
   draw(){const a=document.activeElement;if(a&&a.id==='nm')return;quiet=true;render();quiet=false},
   // the line above the buttons on a question
-  bar(){if(!BZ.on())return'';if(!BZ.up)return'<p class="bz off">Buzzers are reconnecting. You can carry on.</p>';const f=BZ.first();return f?`<p class="bz hit">${Snd.list[f.snd].icon} ${esc(f.name)} pressed first</p>`:'<p class="bz">Waiting for a buzzer...</p>'},
-  page(){if(!S.room)return `${top_('','Home')}<div class="card in"><h1>Phone buzzers</h1><ol class="how"><li>Players scan a code with their phone camera.</li><li>They type a name and choose a Christmas buzzer.</li><li>Your screen shows who pressed first.</li></ol><p style="margin-top:18px;color:var(--soft)">Every phone needs the internet for this.</p></div><div class="acts"><button class="btn" data-bz="start">Make the code</button></div>`;
+  bar(){if(!BZ.on())return'';if(!BZ.up)return'<p class="bz off">Buzzers are reconnecting. You can carry on.</p>';const f=BZ.first();return f?`<p class="bz hit"><img class="bi" src="art/b${f.snd}.webp" alt="">${esc(f.name)} pressed first</p>`:'<p class="bz">Waiting for a buzzer...</p>'},
+  page(){if(!S.room)return `${top_('','Home')}<div class="card in">${pic('buzz','top')}<h1>Phone buzzers</h1><ol class="how"><li>Players scan a code with their phone camera.</li><li>They type a name and choose a Christmas buzzer.</li><li>Your screen shows who pressed first.</li></ol><p style="margin-top:18px;color:var(--soft)">Every phone needs the internet for this.</p></div><div class="acts"><button class="btn" data-bz="start">Make the code</button></div>`;
     const ps=BZ.st?BZ.st.players:[];return `${top_('','Home',BZ.up?`${ps.length} joined`:'Connecting...')}<h1>Scan to join</h1><p class="lead" style="margin-bottom:12px">Players open the phone camera and point it at this code.</p>
     <div class="qr">${qrSvg(BZ.link())}</div><button class="btn" data-bz="play">Everyone is in. Choose a quiz</button>
-    <h2 style="margin:22px 0 10px">Players</h2>${ps.length?`<div class="list">${ps.map(x=>{const t=S.teams.find(t=>t.p===x.p);return `<div class="row"><span class="ic">${Snd.list[x.snd].icon}</span><span class="t"><strong>${esc(x.name)}</strong><small>${x.on?Snd.list[x.snd].name:'Phone is asleep or offline'}</small></span><button class="x2" ${t?`data-del="${t.id}"`:''} aria-label="Remove ${esc(x.name)}">×</button></div>`}).join('')}</div>`:'<p class="lead">Nobody yet. Names appear here when players join.</p>'}
+    <h2 style="margin:22px 0 10px">Players</h2>${ps.length?`<div class="list">${ps.map(x=>{const t=S.teams.find(t=>t.p===x.p);return `<div class="row"><img class="ic" src="art/b${x.snd}.webp" alt=""><span class="t"><strong>${esc(x.name)}</strong><small>${x.on?Snd.list[x.snd].name:'Phone is asleep or offline'}</small></span><button class="x2" ${t?`data-del="${t.id}"`:''} aria-label="Remove ${esc(x.name)}">×</button></div>`}).join('')}</div>`:'<p class="lead">Nobody yet. Names appear here when players join.</p>'}
     <button class="btn alt" style="margin-top:16px" data-bz="share">Send the link instead</button><button class="btn alt" style="margin-top:10px" data-bz="stop">Turn the buzzers off</button>`},
   tap(a){if(a==='start'){BZ.start();render()}else if(a==='play')go('');
     else if(a==='stop')ask('Turn the buzzers off?','Every player loses their buzzer. The scores stay.','Turn off',()=>BZ.stop());
-    else if(a==='wrong'){BZ.wrong();const id=location.hash.slice(3);if(location.hash.startsWith('#r/')&&ROUNDS[id].emoji&&S.steps[id]%2===0){S.steps[id]--;save();render()}}
+    else if(a==='wrong'){if(!BZ.up)return;BZ.wrong();const id=location.hash.slice(3);if(location.hash.startsWith('#r/')&&ROUNDS[id].emoji&&S.steps[id]%2===0){S.steps[id]--;save();render()}}
     else if(a==='share'){const u=BZ.link();if(navigator.share)navigator.share({title:'Christmas buzzer',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{$('[data-bz=share]').textContent='Link copied'}).catch(()=>{})}}
 };
 let quiet=false;
